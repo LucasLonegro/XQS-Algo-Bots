@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xqs-algo-bots"
+version = "0.1.0"
+description = "ABIDES trading agents adapted to the LMB venue"
+requires-python = ">=3.11"
+dependencies = [
+    "googleapis-common-protos>=1.70",
+    "grpcio>=1.78",
+    "protobuf>=6.31.1,<7",
+]
+
+[project.optional-dependencies]
+codegen = ["grpcio-tools==1.78.*"]
+
+[project.scripts]
+xqs-bots = "xqs_algo_bots.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["xqs_algo_bots*", "lmb*"]

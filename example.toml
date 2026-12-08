@@ -1,0 +1,46 @@
+[venue]
+credentials_file = "../LMB/data/local/credentials.json"
+order_target = "127.0.0.1:9100"
+market_target = "127.0.0.1:9510"
+depth = 10
+
+# These distinct sessions are issued by the standard LMB local seed.
+[[bot]]
+strategy = "market-maker"
+symbol = "AAPL"
+session_id = 3001
+interval = 0.1
+[bot.parameters]
+window_size = "adaptive"
+num_ticks = 10
+poisson_arrival = false
+
+[[bot]]
+strategy = "noise"
+symbol = "AAPL"
+session_id = 1001
+interval = 0.25
+[bot.parameters]
+wake_delay = 3.0
+seed = 12
+
+[[bot]]
+strategy = "value"
+symbol = "AAPL"
+session_id = 2001
+interval = 0.25
+[bot.parameters]
+arrival_rate = 0.25
+seed = 31
+
+[[bot]]
+strategy = "momentum"
+symbol = "AAPL"
+session_id = 1002
+interval = 0.25
+[bot.parameters]
+wake_up_freq = 1.0
+poisson_arrival = false
+short_window = 3
+long_window = 8
+seed = 27
